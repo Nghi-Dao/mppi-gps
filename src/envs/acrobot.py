@@ -29,7 +29,7 @@ class Acrobot(MuJoCoEnv):
             return super().reset(state = state)
 
         obs = super().reset()
-        self.data.qpos[:] = np.random.uniform(-np.pi, np.pi, size=self._nq)
+        self.data.qpos[:] = np.random.uniform(-0.1, 0.1, size=self._nq) # (-np.pi, np.pi, size=self._nq)
         self.data.qvel[:] = np.random.normal(0.0, 0.05, size=self._nv) * 0.0 
         mujoco.mj_forward(self.model, self.data)
         return self._get_obs()

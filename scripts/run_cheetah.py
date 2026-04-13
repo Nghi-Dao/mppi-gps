@@ -8,7 +8,7 @@ import mujoco
 
 def main():
     env = HalfCheetah()
-    cfg = MPPIConfig(K=128, H=10, lam=0.025187910703501223, noise_sigma=0.35180969970545684, adaptive_lam=False)
+    cfg = MPPIConfig(K=50, H=10, lam=0.025187910703501223, noise_sigma=0.35180969970545684, adaptive_lam=False)
     controller = MPPI(env, cfg)
 
     env.reset()

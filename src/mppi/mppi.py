@@ -81,6 +81,7 @@ class MPPI:
                 weights = compute_weights(costs, lam, log_prior, log_proposal)
                 n_eff = effective_sample_size(weights)
             self.lam = lam 
+        
 
         # compute the weighted mean (weight raw perturbations to avoid clipping bias)
         self.U = self.U + np.einsum('k, kha -> ha', weights, eps)
@@ -105,6 +106,8 @@ class MPPI:
             'cost_min': np.min(costs),
             # 'n_eff': n_eff,
             'lam': lam,
+            "weights": self._last_weights,
+            "action_samples": U_clipped[:, 0, :]
         }
         return action, info
     

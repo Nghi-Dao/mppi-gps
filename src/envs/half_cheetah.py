@@ -27,18 +27,18 @@ class HalfCheetah(MuJoCoEnv):
         # states are (K, H, nstate)
         # forward velocity is qvel[0] (root x-velocity)
 
-        w_vel: float = 1.0 
-        w_pitch: float = 0.5 
-        w_controls: float = 0.001  
+        w_vel: float = 1 
+        w_pitch: float = 0
+        w_controls: float = 0
 
         qpos: Float[Array, "K T nq"] = states[:, :, :self._nq]
         qvel: Float[Array, "K T nv"] = states[:, :, self._nq:self._nq + self._nv]
 
-        vx: Float[Array, "K T"] = qvel[:, :, 0]
+        vx: Float[Array, "K T"] = qvel[:, :, 1]
         torso_pitch: Float[Array, "K T"] = qpos[:, :, 2]
 
         ctrls_cost = np.sum(np.square(actions), axis=-1)
-        stage_cost = -w_vel * vx + w_pitch * (torso_pitch ** 2) + w_controls * ctrls_cost
+        stage_cost = -w_vel * vx + w_pitch * (torso_pitch) + w_controls * ctrls_cost  #w_vel * vx
 
         return stage_cost
 
