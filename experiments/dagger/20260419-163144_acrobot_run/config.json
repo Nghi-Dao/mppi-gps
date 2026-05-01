@@ -1,0 +1,72 @@
+{
+  "name": "run",
+  "env": "acrobot",
+  "device": "cuda",
+  "policy_class": "GaussianPolicy",
+  "start_time": "2026-04-19T16:31:44",
+  "end_time": "2026-04-19T16:49:34",
+  "git_sha": "540fd7394e5bea94b4421f83296d8214f509d98a",
+  "cli_args": {
+    "env": "acrobot",
+    "dagger_iters": 10,
+    "rollouts_per_iter": 20,
+    "episode_len": 200,
+    "beta_schedule": "linear",
+    "distill_epochs": 20,
+    "batch_size": 4096,
+    "buffer_cap": 200000,
+    "n_eval_eps": 10,
+    "eval_ep_len": 500,
+    "seed": 0,
+    "device": "auto",
+    "deterministic": false,
+    "init_ckpt": null,
+    "seed_from": null,
+    "warmup_rollouts": 0,
+    "warmup_epochs": 20,
+    "auto_reset": false,
+    "exp_name": "run",
+    "exp_dir": "experiments/dagger"
+  },
+  "configs": {
+    "dagger": {
+      "dagger_iters": 10,
+      "rollouts_per_iter": 20,
+      "episode_len": 200,
+      "beta_schedule": "linear",
+      "buffer_cap": 200000,
+      "distill_epochs": 20,
+      "batch_size": 4096,
+      "val_frac": 0.1,
+      "n_eval_eps": 10,
+      "eval_ep_len": 500,
+      "seed": 0,
+      "auto_reset": false
+    },
+    "policy": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr": 0.0005,
+      "activation": "relu",
+      "obs_norm": true,
+      "log_sigma_min": -5.0,
+      "log_sigma_max": 2.0
+    },
+    "mppi": {
+      "K": 256,
+      "H": 256,
+      "lam": 0.019,
+      "noise_sigma": 0.15,
+      "adaptive_lam": false,
+      "n_eff_threshold": 64.0
+    }
+  },
+  "best_iter": 2,
+  "best_cost": 2226.4137026882113,
+  "mppi_baseline": {
+    "mean_cost": 1646.4183463466093,
+    "std_cost": 215.93434331018105
+  }
+}

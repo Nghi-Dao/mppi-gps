@@ -1,0 +1,61 @@
+{
+  "name": "run",
+  "env": "hopper",
+  "device": "cuda",
+  "policy_class": "DeterministicPolicy",
+  "start_time": "2026-04-26T22:59:41",
+  "end_time": null,
+  "git_sha": "a9b1c9991fc116c03970181d663bf23c7e1db44f",
+  "cli_args": {
+    "env": "hopper",
+    "demos": "data/hopper_bc.h5",
+    "device": "auto",
+    "deterministic": true,
+    "init_ckpt": null,
+    "num_epochs": 400,
+    "batch_size": 2048,
+    "val_frac": 0.2,
+    "eval_every": 5,
+    "ckpt_every": 5,
+    "n_eval_eps": 40,
+    "eval_ep_len": 500,
+    "seed": 0,
+    "exp_name": "run",
+    "exp_dir": "experiments/bc"
+  },
+  "demo_path": "data/hopper_bc.h5",
+  "dataset": {
+    "M": 30,
+    "T": 500,
+    "obs_dim": 11,
+    "act_dim": 3,
+    "n_train_trajs": 24,
+    "n_val_trajs": 6,
+    "n_train_samples": 12000,
+    "n_val_samples": 3000
+  },
+  "configs": {
+    "policy": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "lr": 0.0005,
+      "activation": "relu",
+      "obs_norm": true,
+      "log_sigma_min": -5.0,
+      "log_sigma_max": 2.0
+    },
+    "mppi": {
+      "K": 512,
+      "H": 128,
+      "lam": 0.03,
+      "noise_sigma": 0.5,
+      "adaptive_lam": false,
+      "n_eff_threshold": 128,
+      "open_loop_steps": 3
+    }
+  },
+  "best_epoch": null,
+  "best_val_mse": null
+}

@@ -1,0 +1,5 @@
+# DAgger on acrobot, device=cuda
+# MPPI baseline: mean=1646.4183 std=215.9343
+iter,beta,new_samples,buffer_size,train_mse,val_mse,policy_mean_cost,policy_std_cost
+0,1.0000,4000,4000,0.361060,0.378020,2332.0972,400.6187
+1,0.8000,4000,8000,0.355264,0.328656,2501.4025,391.4455

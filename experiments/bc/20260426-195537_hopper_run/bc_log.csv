@@ -1,0 +1,7 @@
+# BC on hopper, device=cuda, policy=DeterministicPolicy
+# demos=data/hopper_bc.h5  n_train=12000  n_val=3000
+epoch,train_mse,val_mse,eval_mean_cost,eval_std_cost
+0,0.470557,0.463924,,
+1,0.453706,0.458531,,
+2,0.449313,0.457749,,
+3,0.447507,0.456753,,

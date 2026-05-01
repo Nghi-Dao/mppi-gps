@@ -27,7 +27,7 @@ def main():
         print(env.data.qpos)
         state = env.get_state()
         total_cost = 0.0 
-        for t in range(300):
+        for t in range(500):
             action, info = controller.plan_step(state)
             obs, cost, done, _ = env.step(action)
             total_cost += cost
@@ -50,8 +50,18 @@ def main():
         print(total_cost)
 
     if render and frames:
-        import mediapy
-        mediapy.write_video("acrobot_mppi.mp4", frames, fps=30)
+        # import mediapy
+        # mediapy.write_video("acrobot_mppi.mp4", frames, fps=30)
+
+        import imageio.v2 as imageio
+        imageio.mimsave(
+            "acrobot_mppi.mp4",
+            frames,
+            fps=30,
+            codec="libx264",
+            format="FFMPEG"
+        )
+
         print(f"saved video")
     env.close()
 

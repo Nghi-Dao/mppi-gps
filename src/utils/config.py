@@ -29,7 +29,7 @@ class MPPIConfig:
 
 @dataclass
 class PolicyConfig:
-    hidden_dims: tuple[int, ...] = (256, 256)
+    hidden_dims: tuple[int, ...] = (128, 128)
     lr: float = 5e-4
     activation: str = "relu"
     obs_norm: bool = True

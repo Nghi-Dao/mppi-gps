@@ -1,6 +1,6 @@
 import argparse
 import numpy as np
-from src.envs.acrobot import Acrobot
+from src.envs.humanoid import Humanoid
 from src.mppi.mppi import MPPI
 from src.utils.config import MPPIConfig
 from src.utils.seeding import add_seed_arg, seed_everything
@@ -14,14 +14,14 @@ def main():
     args = parser.parse_args()
     seed_everything(args.seed)
 
-    env = Acrobot()
-    cfg = MPPIConfig(K=256, H=10, lam=0.020650190864803457, noise_sigma=0.4255750435453001, adaptive_lam=False)
+    env = Humanoid()
+    cfg = MPPIConfig(K=10000, H=64, lam=0.03, noise_sigma=0.1, adaptive_lam=False, open_loop_steps=1)
     controller = MPPI(env, cfg)
 
     env.reset()
     state = env.get_state()
 
-    total_steps = 1000
+    total_steps = 300
     costs = []
 
     renderer = mujoco.Renderer(env.model, height = 480, width = 640)
@@ -47,13 +47,21 @@ def main():
                 f"x_pos={env.data.qpos[0]}"
         )
     
-    import mediapy
-    mediapy.write_video("cheetah_mppi.mp4", frames, fps=30)
+    import imageio.v2 as imageio
+    imageio.mimsave(
+        "mppi_humanoid5.mp4",
+        frames,
+        fps=30,
+        codec="libx264",
+        format="FFMPEG"
+    )
+
 
     env.close()
 
 
 if __name__ == "__main__":
     main()
+
 
 

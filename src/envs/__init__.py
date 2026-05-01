@@ -8,6 +8,7 @@ _REGISTRY = {
     "half_cheetah": ("src.envs.half_cheetah", "HalfCheetah"),
     "hopper": ("src.envs.hopper", "Hopper"),
     "point_mass": ("src.envs.point_mass", "PointMass"),
+    "humanoid": ("src.envs.humanoid", "Humanoid"),
 }
 
 
@@ -21,3 +22,4 @@ def make_env(name: str, **kwargs) -> BaseEnv:
     import importlib
     mod = importlib.import_module(mod_path)
     return getattr(mod, cls_name)(**kwargs)
+
